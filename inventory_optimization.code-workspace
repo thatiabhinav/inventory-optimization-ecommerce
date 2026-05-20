@@ -1,0 +1,95 @@
+{
+  "folders": [
+    {
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "python3",
+    "python.formatting.provider": "black",
+    "editor.formatOnSave": true,
+    "editor.rulers": [100],
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true
+    },
+    "python.analysis.extraPaths": ["."]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "Run Full Pipeline",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/run_pipeline.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 1: Data Validation",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/data/validate.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 2: Feature Engineering",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/features/engineer.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 3: ABC/XYZ Classification",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/inventory/classify.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 4: Demand Forecasting",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/models/forecast.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 5: Inventory Optimization",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/inventory/optimize.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Stage 6: EDA Plots",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/data/eda.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Generate Business Report",
+        "type": "python",
+        "request": "launch",
+        "program": "${workspaceFolder}/src/utils/report.py",
+        "console": "integratedTerminal"
+      },
+      {
+        "name": "Launch Streamlit App",
+        "type": "python",
+        "request": "launch",
+        "module": "streamlit",
+        "args": ["run", "app/streamlit_app.py"],
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-toolsai.jupyter",
+      "njpwerner.autodocstring",
+      "streetsidesoftware.code-spell-checker"
+    ]
+  }
+}
